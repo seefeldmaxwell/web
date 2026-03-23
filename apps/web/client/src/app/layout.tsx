@@ -7,10 +7,11 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale } from 'next-intl/server';
 import { Inter } from 'next/font/google';
 import { ThemeProvider } from './_components/theme';
+import { IframeAuthListener } from './_components/iframe-auth-listener';
 
 export const metadata: Metadata = {
-    title: 'Onlook',
-    description: 'Onlook – Cursor for Designers',
+    title: 'Axia App Builder',
+    description: 'Visual code editor for Axia CRM',
     icons: [{ rel: 'icon', url: '/favicon.ico' }],
 };
 
@@ -32,7 +33,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                     disableTransitionOnChange
                 >
                     <TRPCReactProvider>
-                        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+                        <NextIntlClientProvider>
+                            <IframeAuthListener />
+                            {children}
+                        </NextIntlClientProvider>
                     </TRPCReactProvider>
                 </ThemeProvider>
             </body>

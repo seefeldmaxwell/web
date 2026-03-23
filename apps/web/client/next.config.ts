@@ -8,12 +8,29 @@ import './src/env';
 
 const nextConfig: NextConfig = {
     devIndicators: false,
-    // TODO: Remove this once we have a proper ESLint and TypeScript config
     eslint: {
         ignoreDuringBuilds: true,
     },
     typescript: {
         ignoreBuildErrors: true,
+    },
+    // Allow iframe embedding from axiacrm.com
+    async headers() {
+        return [
+            {
+                source: '/:path*',
+                headers: [
+                    {
+                        key: 'X-Frame-Options',
+                        value: 'ALLOW-FROM https://referralxperts.axiacrm.com',
+                    },
+                    {
+                        key: 'Content-Security-Policy',
+                        value: "frame-ancestors 'self' https://referralxperts.axiacrm.com https://*.axiacrm.com",
+                    },
+                ],
+            },
+        ];
     },
 };
 

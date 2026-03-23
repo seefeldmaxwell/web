@@ -1,10 +1,10 @@
 {
-    "productName": "Onlook",
+    "productName": "Axia App Builder",
     "name": "@onlook/web-client",
     "version": "0.1.0",
     "private": true,
-    "homepage": "https://onlook.com",
-    "description": "The first-ever devtool for designers",
+    "homepage": "https://appbuilder.axiacrm.com",
+    "description": "Visual code editor for Axia CRM",
     "license": "Apache-2.0",
     "author": {
         "name": "Onlook",
@@ -17,6 +17,8 @@
     "type": "module",
     "scripts": {
         "build": "next build",
+        "build:worker": "SKIP_ENV_VALIDATION=true npx @opennextjs/cloudflare build",
+        "deploy": "SKIP_ENV_VALIDATION=true npx @opennextjs/cloudflare build && npx wrangler deploy",
         "check": "next lint && tsc --noEmit",
         "dev": "next dev --turbo",
         "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mdx}\" --cache",
